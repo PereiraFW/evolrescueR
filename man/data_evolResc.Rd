@@ -2,7 +2,7 @@
 % Please edit documentation in R/data_evolResc.R
 \name{data_evolResc}
 \alias{data_evolResc}
-\title{function for prepare data for evolutionary rescue}
+\title{function to prepare data for evolutionary rescue. All raster layers must have exactly the same extension, projection (crs), resolution, and number of cells}
 \usage{
 data_evolResc(
   occ,
@@ -14,11 +14,34 @@ data_evolResc(
   suitability_T1,
   binary_T0,
   binary_T1,
-  write_csv = FALSE,
-  file_name = NULL,
+  write_file = FALSE,
+  out_dir = NULL,
   seed = 21
 )
 }
+\arguments{
+\item{occ}{a dataframe containing occurrence data (at least, longitude and latitude)}
+
+\item{x}{name of the column in 'occ' containing decimal longitude of each occurrence}
+
+\item{y}{name of the column in 'occ' containing decimal latitude of each occurrence}
+
+\item{var_T0}{spatRaster of the target environmental variable in present scenario}
+
+\item{var_T1}{spatRaster of the target environmental variable in future scenario}
+
+\item{suitability_T0}{spatRaster with continuous suitability predicted by the ENM for present}
+
+\item{suitability_T1}{spatRaster with continuous suitability predicted by the ENM for future scenario}
+
+\item{binary_T0}{spatRaster with binary suitability (1: suitable, 0: unsuitable) after thresholding the continuous suitability for the present}
+
+\item{binary_T1}{spatRaster with binary suitability (1: suitable, 0: unsuitable) after thresholding the continuous suitability for the future scenario}
+
+\item{write_file}{(logical) if TRUE the resulting matrix with prepared data is saved as .RDS in the out_dir}
+
+\item{out_dir}{(character) name of folder in the directory to save the prepared data if write_file = TRUE}
+}
 \description{
-function for prepare data for evolutionary rescue
+function to prepare data for evolutionary rescue. All raster layers must have exactly the same extension, projection (crs), resolution, and number of cells
 }

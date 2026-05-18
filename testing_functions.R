@@ -7,6 +7,8 @@ library(terra)
 library(adegenet)
 library(spdep)
 library(spatialreg)
+#install.packages("pkgnet") # to check dependencies in packages
+# pkgnet::CreatePackageReport("spdep")
 
 # Open cleaned occurrences (one per-pixel) used in ENM
 occ <-read.csv("example/occ_clean.csv")

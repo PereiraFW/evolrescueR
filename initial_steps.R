@@ -47,7 +47,7 @@ usethis::use_gpl3_license()
 devtools::document()
 
 ## see documentation
-?test_function
+?data_evolResc
 
 
 # add data
@@ -61,10 +61,10 @@ devtools::check()
 
 # step 11 (install and use package)
 ## install
-devtools::install()
+devtools::install("C:/Users/felip/Documents/GitHub/evolrescueR")
 
 ## load package
-library(testpack)
+library(evolrescueR)
 
 ## use function
 print(f1(text = "simple"))
